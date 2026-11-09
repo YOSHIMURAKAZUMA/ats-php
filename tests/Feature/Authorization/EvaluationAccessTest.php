@@ -57,6 +57,9 @@ class EvaluationAccessTest extends TestCase
             'second interview, assigned to round 1 only' => [CandidacyStatus::SecondInterview, 1, false],
             'screening (no interview round)' => [CandidacyStatus::Screening, 1, false],
             'offer (no interview round)' => [CandidacyStatus::Offer, 2, false],
+            'offer accepted (no interview round)' => [CandidacyStatus::OfferAccepted, 2, false],
+            'offer declined (no interview round)' => [CandidacyStatus::OfferDeclined, 2, false],
+            'rejected (no interview round)' => [CandidacyStatus::Rejected, 1, false],
         ];
     }
 
