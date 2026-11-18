@@ -116,6 +116,99 @@ class EntryTest extends TestCase
     }
 
     /**
+     * 履歴書は PDF のみ(拡張子と MIME タイプの両方を検証)・5MB 以内(REQ-004・非機能要件)
+     */
+    #[DataProvider('resumeProvider')]
+    public function test_resume_must_be_pdf_within_5mb(
+        string $fileName,
+        int $kilobytes,
+        string $mimeType,
+        ?string $expectedError,
+    ): void {
+        $response = $this->submit([
+            'resume' => UploadedFile::fake()->create($fileName, $kilobytes, $mimeType),
+        ]);
+
+        if ($expectedError === null) {
+            $response->assertSessionHasNoErrors();
+            $this->assertDatabaseCount('candidacies', 1);
+        } else {
+            $response->assertSessionHasErrors(['resume' => $expectedError]);
+            $this->assertDatabaseCount('candidacies', 0);
+            $this->assertEmpty(Storage::disk('local')->allFiles());
+        }
+    }
+
+    /**
+     * [ファイル名, サイズ(KB), MIME タイプ(中身の種類), 期待するエラー(null なら受け付ける)]
+     *
+     * @return array<string, array{string, int, string, ?string}>
+     */
+    public static function resumeProvider(): array
+    {
+        $notPdf = '履歴書はPDF形式でアップロードしてください';
+
+        return [
+            'pdf' => ['resume.pdf', 100, 'application/pdf', null],
+            'pdf of exactly 5MB (5120KB)' => ['resume.pdf', 5120, 'application/pdf', null],
+            'pdf over 5MB (5121KB)' => ['resume.pdf', 5121, 'application/pdf', '履歴書は5MB以内でアップロードしてください'],
+            'docx' => ['resume.docx', 100, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', $notPdf],
+            'pdf extension with png content' => ['resume.pdf', 100, 'image/png', $notPdf],
+            'exe extension with pdf content' => ['resume.exe', 100, 'application/pdf', $notPdf],
+        ];
+    }
+
+    #[DataProvider('fieldProvider')]
+    public function test_entry_fields_are_validated(array $overrides, ?array $expectedErrors): void
+    {
+        $response = $this->submit($overrides);
+
+        if ($expectedErrors === null) {
+            $response->assertSessionHasNoErrors();
+            $this->assertDatabaseCount('candidacies', 1);
+        } else {
+            $response->assertSessionHasErrors($expectedErrors);
+            $this->assertDatabaseCount('candidacies', 0);
+        }
+    }
+
+    /**
+     * [送信する値(指定しない項目は正しい値), 期待するエラー(null なら受け付ける)]
+     *
+     * @return array<string, array{array<string, mixed>, ?array<string, string>}>
+     */
+    public static function fieldProvider(): array
+    {
+        $phoneFormat = '電話番号は数字とハイフンのみで入力してください';
+
+        return [
+            // 履歴書
+            'resume missing' => [['resume' => null], ['resume' => '履歴書(PDF)は必須です']],
+
+            // 氏名:必須・100文字以内
+            'name empty' => [['name' => ''], ['name' => '氏名は必須です']],
+            'name of 100 characters' => [['name' => str_repeat('あ', 100)], null],
+            'name of 101 characters' => [['name' => str_repeat('あ', 101)], ['name' => '氏名は100文字以内で入力してください']],
+
+            // メールアドレス:必須・形式・255文字以内
+            'email empty' => [['email' => ''], ['email' => 'メールアドレスは必須です']],
+            'email without at mark' => [['email' => 'taro.example.com'], ['email' => '有効なメールアドレスを入力してください']],
+            'email of 256 characters' => [
+                ['email' => str_repeat('a', 64).'@'.str_repeat('b', 63).'.'.str_repeat('c', 63).'.'.str_repeat('d', 59).'.com'],
+                ['email' => 'メールアドレスは255文字以内で入力してください'],
+            ],
+
+            // 電話番号:任意・20文字以内・数字とハイフンのみ
+            'phone empty' => [['phone' => ''], null],
+            'phone of digits only' => [['phone' => '09012345678'], null],
+            'phone with spaces' => [['phone' => '090 1234 5678'], ['phone' => $phoneFormat]],
+            'phone with full-width digits' => [['phone' => '０９０-１２３４-５６７８'], ['phone' => $phoneFormat]],
+            'phone of 20 characters' => [['phone' => str_repeat('0', 20)], null],
+            'phone of 21 characters' => [['phone' => str_repeat('0', 21)], ['phone' => '電話番号は20文字以内で入力してください']],
+        ];
+    }
+
+    /**
      * 応募フォームから送信する。指定しなかった項目は、正しい値で補う
      *
      * @param  array<string, mixed>  $overrides
