@@ -192,6 +192,162 @@ class UserValidationTest extends TestCase
         $this->assertDatabaseCount('users', 2);
     }
 
+    // ---------------------------------------------------------------
+    // 編集(UpdateUserRequest)
+    // 登録と同じルールは、登録の DataProvider を使い回して確かめる
+    // ---------------------------------------------------------------
+
+    /**
+     * 編集では、パスワードが空欄なら変更しない
+     */
+    public function test_password_is_unchanged_when_left_blank_on_update(): void
+    {
+        $target = $this->createTarget();
+
+        $this->update($target, ['password' => '', 'password_confirmation' => ''])
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('users.index'));
+
+        $this->assertTrue(Hash::check('password', $target->fresh()->password));
+    }
+
+    /**
+     * 編集でパスワードを入力した場合は、登録と同じルールで確かめる
+     * (空欄は「変更しない」になるので、登録の DataProvider から除く)
+     */
+    #[DataProvider('updatePasswordProvider')]
+    public function test_password_rules_on_update(string $password, ?string $confirmation, ?string $expectedError): void
+    {
+        $target = $this->createTarget();
+
+        $response = $this->update($target, [
+            'password' => $password,
+            'password_confirmation' => $confirmation ?? $password,
+        ]);
+
+        if ($expectedError === null) {
+            $response->assertSessionHasNoErrors();
+            $this->assertTrue(Hash::check($password, $target->fresh()->password));
+        } else {
+            $response->assertSessionHasErrors(['password' => $expectedError]);
+            $this->assertTrue(Hash::check('password', $target->fresh()->password));
+        }
+    }
+
+    /**
+     * @return array<string, array{string, ?string, ?string}>
+     */
+    public static function updatePasswordProvider(): array
+    {
+        $cases = self::passwordProvider();
+        unset($cases['empty']);
+
+        return $cases;
+    }
+
+    #[DataProvider('rolesProvider')]
+    public function test_roles_rules_on_update(?array $roles, ?array $expectedErrors): void
+    {
+        $target = $this->createTarget();
+
+        $response = $this->update($target, ['roles' => $roles]);
+
+        if ($expectedErrors === null) {
+            $response->assertSessionHasNoErrors();
+        } else {
+            $response->assertSessionHasErrors($expectedErrors);
+            $this->assertSame([UserRole::Interviewer], $target->fresh()->roles->pluck('role')->all());
+        }
+    }
+
+    #[DataProvider('nameAndEmailProvider')]
+    public function test_name_and_email_rules_on_update(array $overrides, ?array $expectedErrors): void
+    {
+        $target = $this->createTarget();
+
+        $response = $this->update($target, $overrides);
+
+        if ($expectedErrors === null) {
+            $response->assertSessionHasNoErrors();
+        } else {
+            $response->assertSessionHasErrors($expectedErrors);
+            $this->assertSame('jiro@example.com', $target->fresh()->email);
+        }
+    }
+
+    /**
+     * 自分のメールアドレスのままなら、重複とみなさない
+     */
+    public function test_own_email_can_be_kept_on_update(): void
+    {
+        $target = $this->createTarget();
+
+        $this->update($target, ['email' => 'jiro@example.com'])
+            ->assertSessionHasNoErrors();
+    }
+
+    /**
+     * 自分のメールアドレスの大文字・小文字だけを変えても、重複とみなさない
+     */
+    public function test_own_email_with_different_case_can_be_saved_on_update(): void
+    {
+        $target = $this->createTarget();
+
+        $this->update($target, ['email' => 'Jiro@Example.com'])
+            ->assertSessionHasNoErrors();
+    }
+
+    public function test_email_of_another_user_is_rejected_on_update(): void
+    {
+        $target = $this->createTarget();
+        User::factory()->interviewer()->create(['email' => 'other@example.com']);
+
+        $this->update($target, ['email' => 'other@example.com'])
+            ->assertSessionHasErrors(['email' => 'このメールアドレスは既に使用されています']);
+
+        $this->assertSame('jiro@example.com', $target->fresh()->email);
+    }
+
+    /**
+     * 他人のメールアドレスは、大文字・小文字が違っても重複とみなす
+     */
+    public function test_email_of_another_user_with_different_case_is_rejected_on_update(): void
+    {
+        $target = $this->createTarget();
+        User::factory()->interviewer()->create(['email' => 'other@example.com']);
+
+        $this->update($target, ['email' => 'Other@Example.COM'])
+            ->assertSessionHasErrors(['email' => 'このメールアドレスは既に使用されています']);
+
+        $this->assertSame('jiro@example.com', $target->fresh()->email);
+    }
+
+    /**
+     * 編集する相手(面接官。パスワードは Factory の既定値 'password')
+     */
+    private function createTarget(): User
+    {
+        return User::factory()->interviewer()->create(['email' => 'jiro@example.com']);
+    }
+
+    /**
+     * 編集画面から送信する。指定しなかった項目は、現在の値のまま(パスワードは空欄=変更しない)
+     *
+     * @param  array<string, mixed>  $overrides
+     */
+    private function update(User $target, array $overrides = []): TestResponse
+    {
+        return $this->actingAs($this->admin)
+            ->from(route('users.edit', $target))
+            ->put(route('users.update', $target), array_merge([
+                'name' => $target->name,
+                'email' => $target->email,
+                'password' => '',
+                'password_confirmation' => '',
+                'roles' => $target->roles->map(fn ($userRole) => $userRole->role->value)->all(),
+            ], $overrides));
+    }
+
     /**
      * 登録画面から送信する。指定しなかった項目は、正しい値で補う
      *
