@@ -21,7 +21,7 @@ class JobPostingFactory extends Factory
     {
         return [
             'title' => fake()->jobTitle(),
-            'description' => fake()->realText(200),
+            'description' => fake()->paragraphs(3, true),
             'status' => JobPostingStatus::Draft,
             'created_by' => User::factory()->recruiter(),
         ];

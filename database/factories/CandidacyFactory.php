@@ -6,6 +6,7 @@ use App\Enums\CandidacyStatus;
 use App\Models\Candidacy;
 use App\Models\Candidate;
 use App\Models\JobPosting;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -37,5 +38,20 @@ class CandidacyFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'status' => $status,
         ]);
+    }
+
+    /**
+     * 指定したラウンドの面接官としてアサインする
+     *
+     * candidacy_interviewers は中間テーブルなので、応募の保存後(afterCreating)に登録する
+     */
+    public function withInterviewer(User $interviewer, int $round): static
+    {
+        return $this->afterCreating(function (Candidacy $candidacy) use ($interviewer, $round) {
+            $candidacy->interviewers()->attach($interviewer->id, [
+                'round' => $round,
+                'assigned_at' => now(),
+            ]);
+        });
     }
 }
