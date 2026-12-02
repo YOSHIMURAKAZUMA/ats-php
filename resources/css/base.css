@@ -1,0 +1,61 @@
+/* ==========================================================
+    base.css:色・文字の変数と、HTML の要素の基本のスタイル
+   ========================================================== */
+
+/* ---------- 変数 ---------- */
+:root {
+    /* 画面レイアウト.pdf から測った色 */
+    --color-primary: #3d5799; /* ヘッダーの帯・主ボタン・今いる画面のタブ */
+    --color-primary-dark: #2c3e63; /* ナビの帯 */
+    --color-nav-text: #c3cbe0; /* ナビの、今いない画面のタブの文字 */
+    --color-table-head: #d9e2f5; /* 表の見出し */
+    --color-border: #8c8c8c; /* 表・入力欄の枠線 */
+    --color-text: #262626; /* 本文の文字 */
+    --color-white: #ffffff;
+
+    /* エラーと成功のメッセージ用に、一般的な赤・緑 */
+    --color-error: #b42318;
+    --color-error-bg: #fdecea;
+    --color-success: #1e6b3a;
+    --color-success-bg: #e7f4ec;
+
+    /* 文字 */
+    --font-family-base:
+        "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo",
+        sans-serif;
+    --font-size-base: 14px;
+}
+
+/* ---------- 要素の基本 ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-white);
+}
+
+h1 {
+    margin: 0 0 16px;
+    font-size: 20px;
+}
+
+h2 {
+    margin: 24px 0 12px;
+    font-size: 16px;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+table {
+    border-collapse: collapse;
+}

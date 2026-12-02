@@ -1,1 +1,4 @@
-/* 画面全体のスタイルの入口。役割ごとのファイルを読み込む(Step 1-2 で追加) */
+/* 画面全体のスタイルの入口。役割ごとのファイルを読み込む */
+@import "./base.css";
+@import "./layout.css";
+@import "./components.css";

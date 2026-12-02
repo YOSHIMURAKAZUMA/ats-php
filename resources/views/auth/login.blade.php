@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ログイン - 採用管理システム</title>
+  <title>@yield('title', '採用管理システム')</title>
+  @vite('resources/css/app.css')
 </head>
 <body>
   <h1>採用管理システム ログイン</h1>
