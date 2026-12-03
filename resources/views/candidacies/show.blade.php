@@ -1,9 +1,8 @@
 @extends('layouts.app')
 
-@section('content')
-
 @section('title', '応募者詳細')
 
+@section('content')
   <h1>応募者詳細</h1>
 
   <p><a href="{{ route('candidacies.index') }}">←  応募者一覧に戻る</a></p>
