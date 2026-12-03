@@ -2,11 +2,25 @@
    components.css:ボタン・入力欄・表・メッセージなど、繰り返し使う部品
    ========================================================== */
 
-/* ---------- フラッシュメッセージ(成功の通知) ---------- */
-.flash {
+/* ---------- メッセージ(成功の通知・エラー) ---------- */
+.alert {
     margin: 0 0 16px;
     padding: 8px 12px;
-    border-left: 4px solid var(--color-success);
+    border-left: 4px solid;
+}
+
+.alert p {
+    margin: 0;
+}
+
+.alert--success {
+    border-left-color: var(--color-success);
     background-color: var(--color-success-bg);
     color: var(--color-success);
+}
+
+.alert--error {
+    border-left-color: var(--color-error);
+    background-color: var(--color-error-bg);
+    color: var(--color-error);
 }

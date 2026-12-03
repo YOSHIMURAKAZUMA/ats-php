@@ -39,7 +39,7 @@
   <main class="page">
     {{-- フラッシュメッセージ(登録・更新の成功通知) --}}
     @if (session('status'))
-      <p role="status" class="flash">{{ session('status') }}</p>
+      <p role="status" class="alert alert--success">{{ session('status') }}</p>
     @endif
 
     @yield('content')

@@ -45,6 +45,21 @@
     cursor: pointer;
 }
 
+.site-header__home-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-header__home-link:hover {
+    text-decoration: underline;
+}
+
+.site-header__title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+}
+
 /* ---------- ナビ ---------- */
 .global-nav {
     display: flex;
@@ -74,4 +89,13 @@
     max-width: 1200px;
     margin: 0 auto;
     padding: 24px;
+}
+
+.page--narrow {
+    max-width: 400px;
+    margin-top: 48px;
+}
+
+.page--narrow > h1 {
+    text-align: center;
 }
