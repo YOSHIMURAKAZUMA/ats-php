@@ -3,20 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ログイン - 採用管理システム</title>
+  <title>@yield('title', '採用管理システム')</title>
+  @vite('resources/css/app.css')
 </head>
 <body>
-  <h1>採用管理システム ログイン</h1>
-
-  @if ($errors->any())
-    <div style="color: red;">
-      @foreach ($errors->all() as $error)
-        <p>{{ $error }}</p>
-      @endforeach
+  <header class="site-header">
+    <div class="site-header__bar">
+      <p class="site-header__title">採用管理システム</p>
     </div>
-  @endif
+  </header>
 
-  <form action="{{ route('login') }}" method="post">
+  <main class="page page--narrow">
+    <h1>採用管理システム ログイン</h1>
+
+    @if ($errors->any())
+      <div class="alert alert--error" role="alert">
+        @foreach ($errors->all() as $error)
+          <p>{{ $error }}</p>
+        @endforeach
+      </div>
+    @endif
+
+    <form action="{{ route('login') }}" method="post">
     @csrf
 
     <div>

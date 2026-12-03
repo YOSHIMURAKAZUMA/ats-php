@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', '応募者詳細')
+
 @section('content')
   <h1>応募者詳細</h1>
 

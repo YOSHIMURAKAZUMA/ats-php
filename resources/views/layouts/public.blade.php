@@ -3,16 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@yield('title', '採用情報')</title>
+  <title>@yield('title', '採用管理システム')</title>
+  @vite('resources/css/app.css')
 </head>
 <body>
-  <header>
-    <a href="{{ route('public.jobs.index') }}">採用情報トップ</a>
+  <header class="site-header">
+    <div class="site-header__bar">
+      <div>
+        <p class="site-header__system-name">
+          <a href="{{ route('public.jobs.index') }}" class="site-header__home-link">採用情報トップ</a>
+        </p>
+        <h1 class="site-header__title">@yield('title', '採用情報')</h1>
+      </div>
+    </div>
   </header>
 
-  <hr>
-
-  <main>
+  <main class="page">
     @yield('content')
   </main>
 </body>
