@@ -1,3 +1,77 @@
 /* ==========================================================
-    layout.css:ヘッダー・ナビ・本文の枠など、画面の骨組み
+   layout.css:ヘッダー・ナビ・本文の枠など、画面の骨組み
    ========================================================== */
+
+/* ---------- ヘッダー ---------- */
+.site-header__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.site-header__system-name {
+    margin: 0;
+    font-size: 12px;
+    color: var(--color-nav-text);
+}
+
+.site-header__title {
+    margin: 0;
+    font-size: 20px;
+}
+
+.site-header__user {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 12px;
+}
+
+.site-header__user form {
+    margin: 0;
+}
+
+.site-header__logout {
+    padding: 4px 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ---------- ナビ ---------- */
+.global-nav {
+    display: flex;
+    padding: 0 24px;
+    background-color: var(--color-primary-dark);
+}
+
+.global-nav__link {
+    padding: 8px 24px;
+    color: var(--color-nav-text);
+    text-decoration: none;
+}
+
+.global-nav__link:hover {
+    color: var(--color-white);
+}
+
+.global-nav__link[aria-current="page"] {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-weight: bold;
+    border-bottom: 2px solid var(--color-white);
+}
+
+/* ---------- 本文の枠 ---------- */
+.page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}

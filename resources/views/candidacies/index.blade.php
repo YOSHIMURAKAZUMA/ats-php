@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', '応募者一覧')
+
 @section('content')
     <h1>応募者一覧</h1>
     <p>選考ステータスごとに応募者を確認できます。カードを選ぶと詳細を表示します。</p>

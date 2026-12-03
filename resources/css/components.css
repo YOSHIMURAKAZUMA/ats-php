@@ -1,3 +1,12 @@
 /* ==========================================================
-    components.css:ボタン・入力欄・表・メッセージなど、繰り返し使う部品
+   components.css:ボタン・入力欄・表・メッセージなど、繰り返し使う部品
    ========================================================== */
+
+/* ---------- フラッシュメッセージ(成功の通知) ---------- */
+.flash {
+    margin: 0 0 16px;
+    padding: 8px 12px;
+    border-left: 4px solid var(--color-success);
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+}
