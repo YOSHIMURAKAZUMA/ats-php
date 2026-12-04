@@ -3,32 +3,29 @@
 @section('title', '求人票編集')
 
 @section('content')
-  <h1>求人票編集</h1>
-
-  <form action="{{ route('job-postings.update', $jobPosting) }}" method="POST">
+  <form action="{{ route('job-postings.update', $jobPosting) }}" method="POST" class="form">
     @csrf
     @method('PUT')
 
-    <div>
-      <label for="title">求人タイトル</label>
-      <input type="text" name="title" id="title" value="{{ old('title', $jobPosting->title) }}">
+    <div class="form__group">
+      <label for="title" class="form__label">求人タイトル</label>
+      <input type="text" name="title" id="title" value="{{ old('title', $jobPosting->title) }}" class="form__input">
       @error('title')
-        <p role="alert">{{ $message }}</p>
+        <p role="alert" class="form__error">{{ $message }}</p>
       @enderror
     </div>
 
-    <div>
-      <label for="description">業務内容・応募条件
-      </label><br>
-      <textarea name="description" id="description" cols="60" rows="10">{{ old('description', $jobPosting->description) }}</textarea>
+    <div class="form__group">
+      <label for="description" class="form__label">業務内容・応募条件</label>
+      <textarea name="description" id="description" rows="10" class="form__input form__input--wide">{{ old('description', $jobPosting->description) }}</textarea>
       @error('description')
-        <p role="alert">{{ $message }}</p>
+        <p role="alert" class="form__error">{{ $message }}</p>
       @enderror
     </div>
 
-    <div>
-      <button type="submit">更新する</button>
-      <a href="{{ route('job-postings.index') }}">キャンセル</a>
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary">更新する</button>
+      <a href="{{ route('job-postings.index') }}" class="btn btn--secondary">キャンセル</a>
     </div>
   </form>
 @endsection

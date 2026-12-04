@@ -3,17 +3,17 @@
 @section('title', 'ユーザー管理')
 
 @section('content')
-  <h1>ユーザー管理</h1>
-
   @can('create', App\Models\User::class)
-    <p><a href="{{ route('users.create') }}">+ 新規ユーザー登録</a></p>
+    <div class="page-actions">
+      <a href="{{ route('users.create') }}" class="btn btn--primary">+ 新規ユーザー登録</a>
+    </div>
   @endcan
 
   @error('user')
-    <p role="alert">{{ $message }}</p>
+    <p role="alert" class="alert alert--error">{{ $message }}</p>
   @enderror
 
-  <table border="1">
+  <table class="data-table">
     <thead>
       <tr>
         <th>氏名</th>
@@ -31,29 +31,31 @@
           <td>{{ $user->roleLabels() }}</td>
           <td>{{ $user->is_active ? '有効' : '無効' }}</td>
           <td>
-            @can('update', $user)
-              <a href="{{ route('users.edit', $user) }}">編集</a>
-            @endcan
+            <div class="data-table__actions">
+              @can('update', $user)
+                <a href="{{ route('users.edit', $user) }}" class="btn btn--secondary btn--small">編集</a>
+              @endcan
 
-            @if ($user->is_active)
-              @can('deactivate', $user)
-                <form action="{{ route('users.deactivate', $user) }}" method="POST" style="display:inline"
-                  onsubmit="return confirm(@js("「{$user->name}」を無効化しますか？ログイン中の場合は即時にログアウトされます。"))">
-                  @csrf
-                  @method('PATCH')
-                  <button type="submit">無効化</button>
-                </form>
-              @endcan
-            @else
-              @can('activate', $user)
-                <form action="{{ route('users.activate', $user) }}" method="POST" style="display:inline"
-                  onsubmit="return confirm(@js("「{$user->name}」を再有効化しますか？"))">
-                  @csrf
-                  @method('PATCH')
-                  <button type="submit">再有効化</button>
-                </form>
-              @endcan
-            @endif
+              @if ($user->is_active)
+                @can('deactivate', $user)
+                  <form action="{{ route('users.deactivate', $user) }}" method="POST"
+                    onsubmit="return confirm(@js("「{$user->name}」を無効化しますか？ログイン中の場合は即時にログアウトされます。"))">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="btn btn--secondary btn--small">無効化</button>
+                  </form>
+                @endcan
+              @else
+                @can('activate', $user)
+                  <form action="{{ route('users.activate', $user) }}" method="POST"
+                    onsubmit="return confirm(@js("「{$user->name}」を再有効化しますか？"))">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="btn btn--secondary btn--small">再有効化</button>
+                  </form>
+                @endcan
+              @endif
+            </div>
           </td>
         </tr>
       @empty
@@ -61,6 +63,4 @@
       @endforelse
     </tbody>
   </table>
-
-  <p>※役割はチェックボックスで複数選択可能(例:採用担当者と面接官を兼務)</p>
 @endsection
