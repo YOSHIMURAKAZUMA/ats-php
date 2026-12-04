@@ -3,32 +3,30 @@
 @section('title', '求人票登録')
 
 @section('content')
-  <h1>求人票登録</h1>
-
-  <form action="{{ route('job-postings.store') }}" method="POST">
+  <form action="{{ route('job-postings.store') }}" method="POST" class="form">
     @csrf
 
-    <div>
-      <label for="title">求人タイトル</label>
-      <input type="text" name="title" id="title" value="{{ old('title') }}">
+    <div class="form__group">
+      <label for="title" class="form__label">求人タイトル</label>
+      <input type="text" name="title" id="title" value="{{ old('title') }}" class="form__input">
       @error('title')
-        <p role="alert">{{ $message }}</p>
+        <p role="alert" class="form__error">{{ $message }}</p>
       @enderror
     </div>
 
-    <div>
-      <label for="description">業務内容・応募条件</label><br>
-      <textarea name="description" id="description" rows="10" cols="60">{{ old('description') }}</textarea>
-        @error('description')
-          <p role="alert">{{ $message }}</p>
-        @enderror
+    <div class="form__group">
+      <label for="description" class="form__label">業務内容・応募条件</label>
+      <textarea name="description" id="description" rows="10" class="form__input form__input--wide">{{ old('description') }}</textarea>
+      @error('description')
+        <p role="alert" class="form__error">{{ $message }}</p>
+      @enderror
     </div>
 
-    <div>
-      <button type="submit">登録する</button>
-      <a href="{{ route('job-postings.index') }}">キャンセル</a>
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary">登録する</button>
+      <a href="{{ route('job-postings.index') }}" class="btn btn--secondary">キャンセル</a>
     </div>
   </form>
 
-  <p>※登録直後のステータスは「下書き」になります(REQ-001)</p>
+  <p class="note">※登録直後のステータスは「下書き」になります</p>
 @endsection

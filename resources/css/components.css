@@ -90,6 +90,70 @@
     margin: 0;
 }
 
+/* ---------- フォーム ---------- */
+.form__group {
+    margin-bottom: 16px;
+}
+
+.form__label {
+    display: block;
+    margin-bottom: 4px;
+    padding: 0;
+    font-weight: bold;
+}
+
+.form__input {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    padding: 6px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    background-color: var(--color-white);
+    color: var(--color-text);
+}
+
+.form__input:focus {
+    border-color: var(--color-primary);
+    outline: 2px solid var(--color-primary);
+    outline-offset: -1px;
+}
+
+.form__input--wide {
+    max-width: 640px;
+}
+
+.form__help {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.form__error {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--color-error);
+}
+
+.form__fieldset {
+    margin: 0 0 16px;
+    padding: 0;
+    border: none;
+}
+
+.form__check {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 16px;
+}
+
+.form__actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+}
+
 /* ---------- 画面上部の操作(新規登録など) ---------- */
 .page-actions {
     display: flex;
