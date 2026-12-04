@@ -24,20 +24,22 @@
       </div>
     @endif
 
-    <form action="{{ route('login') }}" method="post">
-    @csrf
+    <form action="{{ route('login') }}" method="post" class="form">
+      @csrf
 
-    <div>
-      <label for="email">メールアドレス</label>
-      <input type="email" name="email" id="email" value="{{ old('email') }}" placeholder="email@example.com" required autofocus>
-    </div>
+      <div class="form__group">
+        <label for="email" class="form__label">メールアドレス</label>
+        <input type="email" name="email" id="email" value="{{ old('email') }}" placeholder="email@example.com" required autofocus class="form__input">
+      </div>
 
-    <div>
-      <label for="password">パスワード</label>
-      <input type="password" name="password" id="password" required>
-    </div>
+      <div class="form__group">
+        <label for="password" class="form__label">パスワード</label>
+        <input type="password" name="password" id="password" required class="form__input">
+      </div>
 
-    <button type="submit">ログイン</button>
-  </form>
+      <div class="form__actions">
+        <button type="submit" class="btn btn--primary btn--block">ログイン</button>
+      </div>
+    </form>
 </body>
 </html>

@@ -63,6 +63,11 @@
     font-weight: normal;
 }
 
+.btn--block {
+    display: block;
+    width: 100%;
+}
+
 /* ---------- 表 ---------- */
 .data-table {
     width: 100%;
