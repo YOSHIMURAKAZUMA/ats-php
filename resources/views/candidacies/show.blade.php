@@ -77,29 +77,34 @@
           </form>
 
           {{-- 確認ポップアップ(REQ-011) --}}
-          <div id="confirm-overlay"   style="display:none"></div>
+          <div id="confirm-overlay" class="modal-overlay" style="display:none"></div>
 
-          <div id="confirm-modal" style="display:none">
-            <h3>{{ $candidacy->candidate->name }} のステータス変更の確認</h3>
+          <div id="confirm-modal" class="modal" style="display:none"
+               role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+            <h3 id="confirm-title" class="modal__title">{{ $candidacy->candidate->name }} のステータス変更の確認</h3>
 
             <p>選考ステータスを変更します</p>
-            <p>
+            <p class="modal__change">
               {{ $candidacy->status->label() }} →
               <span id="confirm-to-label"></span>
             </p>
 
             <p>
-              <label>
-                <input type="checkbox" id="confirm-send"  checked>
+              <label class="form__check">
+                <input type="checkbox" id="confirm-send" checked>
                 応募者にメール通知を送信する
               </label>
             </p>
-            <p>CC: {{ auth()->user()->name }}({{ auth() ->user()->email }})</p>
-            <p>(ステータス変更を行った採用担当者が自動でCCされます)</p>
-            <p>※チェックを外すと通知メールは送信されません(ステー タス変更自体は確定します)</p>
+            <div class="modal__cc">
+              <p>CC: {{ auth()->user()->name }}({{ auth()->user()->email }})</p>
+              <p>(ステータス変更を行った採用担当者が自動でCCされます)</p>
+            </div>
+            <p class="note">※チェックを外すと通知メールは送信されません(ステータス変更自体は確定します)</p>
 
-            <button type="button" id="cancel-confirm">キャンセル</button>
-            <button type="button" id="submit-confirm">変更する</button>
+            <div class="modal__actions">
+              <button type="button" id="cancel-confirm" class="btn btn--secondary">キャンセル</button>
+              <button type="button" id="submit-confirm" class="btn btn--primary">変更する</button>
+            </div>
           </div>
 
           <script>
@@ -278,7 +283,7 @@
   @if ($candidacy->statusHistories->isEmpty())
     <p>変更履歴はありません。</p>
   @else
-    <table>
+    <table class="data-table">
       <thead>
         <tr>
           <th>変更日時</th>
@@ -299,7 +304,7 @@
               @if ($history->notification === null)
                 -
               @elseif ($history->notification->send_status === App\Enums\NotificationSendStatus::Failed)
-                <strong>{{ $history->notification->send_status->label() }}</strong>
+                <strong class="text-error">{{ $history->notification->send_status->label() }}</strong>
               @else
                 {{ $history->notification->send_status->label() }}
               @endif
@@ -315,7 +320,7 @@
   @if (empty($evaluations))
     <p>登録済みの面接評価はありません</p>
   @else
-    <table>
+    <table class="data-table">
       <thead>
         <tr>
           <th>評価者</th>
@@ -332,15 +337,17 @@
             <td>{{ $evaluation['roundLabel'] }}</td>
             <td>{{ $evaluation['score'] }}</td>
             <td>{{ $evaluation['createdAt'] }}</td>
-            <td><button type="button" data-evaluation-id="{{ $evaluation['id'] }}">表示</button></td>
+            <td>
+              <button type="button" data-evaluation-id="{{ $evaluation['id'] }}" class="btn btn--secondary btn--small">表示</button>
+            </td>
           </tr>
         @endforeach
       </tbody>
     </table>
 
     <h3 id="comment-title">所感コメント</h3>
-    <p>※同ラウンド他者の所感は、自分の評価提出後に表示されます</p>
-    <p id="comment-body" style="white-space: pre-wrap">一覧の「表示」を押すと、所感コメントがここに表示されます。</p>
+    <p class="note">※同ラウンド他者の所感は、自分の評価提出後に表示されます</p>
+    <p id="comment-body" class="comment-box">一覧の「表示」を押すと、所感コメントがここに表示されます。</p>
 
     <script>
       (function () {

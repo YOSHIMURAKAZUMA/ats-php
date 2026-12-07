@@ -244,3 +244,74 @@
     background-color: var(--color-table-head);
     color: var(--color-text);
 }
+
+/* ---------- 文字の色(エラー) ---------- */
+.text-error {
+    color: var(--color-error);
+}
+
+/* ---------- 確認ポップアップ ---------- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 11;
+    width: 90%;
+    max-width: 480px;
+    padding: 24px;
+    border-radius: 4px;
+    background-color: var(--color-white);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transform: translate(-50%, -50%);
+}
+
+.modal p {
+    margin: 0 0 8px;
+}
+
+.modal__title {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.modal__change {
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    font-weight: bold;
+}
+
+.modal__cc {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    font-size: 12px;
+}
+
+.modal__cc p {
+    margin: 0;
+}
+
+.modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* ---------- 所感コメントの表示欄 ---------- */
+.comment-box {
+    min-height: 80px;
+    margin: 8px 0 0;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-white);
+    white-space: pre-wrap;
+}
