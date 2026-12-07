@@ -217,7 +217,7 @@ class CandidacySeeder extends Seeder
             ['email' => 'suzuki@example.com', 'interviewer' => $both, 'round' => 1, 'score' => 4, 'comment' => '受け答えが落ち着いており、基礎的な技術力も十分。チームでの協調性は二次面接で確認したい。'],
             // 伊藤 五郎(内定):一次・二次とも評価済み。所感無し・改行ありの表示を確認できる
             ['email' => 'ito@example.com', 'interviewer' => $interviewer, 'round' => 1, 'score' => 4, 'comment' => null],
-            ['email' => 'ito@example.com', 'interviewer' => $both, 'round' => 2, 'score' => 5, 'comment' => '設計の考え方を具体例で説明できていた。\nリーダー経験もあり、即戦力として期待できる。'],
+            ['email' => 'ito@example.com', 'interviewer' => $both, 'round' => 2, 'score' => 5, 'comment' => "設計の考え方を具体例で説明できていた。\nリーダー経験もあり、即戦力として期待できる。"],
             // 加藤 亮(不合格):一次面接で不合格
             ['email' => 'kato@example.com', 'interviewer' => $interviewer, 'round' => 1, 'score' => 2, 'comment' => '募集要件の実務経験が不足している。'],
         ];
