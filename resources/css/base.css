@@ -25,6 +25,7 @@
         sans-serif;
     --font-size-base: 14px;
     --color-text-muted: #4b4b4b; /* 注記などの補足の文字 */
+    --color-surface: #e6e9f2; /* 情報の囲み(応募者情報の枠・チップなど) */
 }
 
 /* ---------- 要素の基本 ---------- */

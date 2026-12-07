@@ -99,3 +99,12 @@
 .page--narrow > h1 {
     text-align: center;
 }
+
+/* ---------- 2列の配置 ---------- */
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 24px;
+}
