@@ -36,7 +36,7 @@ class JobPostingSeeder extends Seeder
             ],
             [
                 'title' => 'インフラエンジニア(AWS)',
-                'description' => '【業務内容】\nAWS上のインフラ設計・構築・運用。\n\n【必須スキル】\nAWSでの構築経験\n\n【歓迎スキル】\nTerraformによるIaC経験',
+                'description' => "【業務内容】\nAWS上のインフラ設計・構築・運用。\n\n【必須スキル】\nAWSでの構築経験\n\n【歓迎スキル】\nTerraformによるIaC経験",
                 'status' => JobPostingStatus::Closed,
             ],
         ];
