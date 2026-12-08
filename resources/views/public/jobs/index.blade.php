@@ -3,18 +3,13 @@
 @section('title', '採用情報 - 募集中の求人一覧')
 
 @section('content')
-  <h1>採用情報 - 募集中の求人一覧</h1>
-
   @forelse ($jobPostings as $jobPosting)
-    <div>
-      <h2>
-        <a href="{{ route('public.jobs.show', $jobPosting->id) }}">
-          {{ $jobPosting->title }}
-        </a>
+    <div class="job-card">
+      <h2 class="job-card__title">
+        <a href="{{ route('public.jobs.show', $jobPosting->id) }}">{{ $jobPosting->title }}</a>
       </h2>
-      <p><a href="{{ route('public.jobs.show', $jobPosting->id) }}">詳細を見る</a></p>
+      <a href="{{ route('public.jobs.show', $jobPosting->id) }}" class="btn btn--secondary btn--small">詳細を見る</a>
     </div>
-    <hr>
   @empty
     <p>現在、募集中の求人はありません。</p>
   @endforelse

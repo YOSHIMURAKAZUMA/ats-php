@@ -3,15 +3,11 @@
 @section('title', $jobPosting->title)
 
 @section('content')
-  <h1>{{ $jobPosting->title }}</h1>
-
   <h2>業務内容・応募条件</h2>
-  <div style="white-space: pre-wrap;">{{ $jobPosting->description}}</div>
+  <div class="text-box">{{ $jobPosting->description }}</div>
 
-  <hr>
-
-  <p>
-    <a href="{{ route('public.entries.create', $jobPosting->id) }}">この求人に応募する</a>
-    <a href="{{ route('public.jobs.index') }}">一覧に戻る</a>
-  </p>
+  <div class="button-group">
+    <a href="{{ route('public.entries.create', $jobPosting->id) }}" class="btn btn--primary">この求人に応募する</a>
+    <a href="{{ route('public.jobs.index') }}" class="btn btn--secondary">一覧に戻る</a>
+  </div>
 @endsection

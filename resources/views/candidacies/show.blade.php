@@ -347,7 +347,7 @@
 
     <h3 id="comment-title">所感コメント</h3>
     <p class="note">※同ラウンド他者の所感は、自分の評価提出後に表示されます</p>
-    <p id="comment-body" class="comment-box">一覧の「表示」を押すと、所感コメントがここに表示されます。</p>
+    <p id="comment-body" class="text-box">一覧の「表示」を押すと、所感コメントがここに表示されます。</p>
 
     <script>
       (function () {
