@@ -18,7 +18,7 @@
 
     <div>
       <label for="email">メールアドレス <span>*</span></label><br>
-      <input type="text" name="email" id="email">
+      <input type="text" name="email" id="email" value="{{ old('email') }}">
       @error('email')
         <p role="alert">{{ $message }}</p>
       @enderror
