@@ -11,6 +11,7 @@
     --color-table-head: #d9e2f5; /* 表の見出し */
     --color-border: #8c8c8c; /* 表・入力欄の枠線 */
     --color-text: #262626; /* 本文の文字 */
+    --color-border-light: #d0d0d0; /* 薄い枠線(カンバンの列・カードなど) */
     --color-white: #ffffff;
 
     /* エラーと成功のメッセージ用に、一般的な赤・緑 */
@@ -25,6 +26,7 @@
         sans-serif;
     --font-size-base: 14px;
     --color-text-muted: #4b4b4b; /* 注記などの補足の文字 */
+    --color-surface: #e6e9f2; /* 情報の囲み(応募者情報の枠・チップなど) */
 }
 
 /* ---------- 要素の基本 ---------- */
