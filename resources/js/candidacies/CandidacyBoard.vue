@@ -311,15 +311,15 @@ onUnmounted(() => {
 }
 .column {
     flex: 0 0 240px;
-    background: #f7f9fb;
-    border: 1px solid #d7dde6;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-light);
     border-radius: 6px;
 }
 .column-head {
     display: flex;
     align-items: center;
     padding: 10px 12px;
-    border-bottom: 1px solid #d7dde6;
+    border-bottom: 1px solid var(--color-border-light);
 }
 .column-name {
     font-weight: 700;
@@ -327,8 +327,8 @@ onUnmounted(() => {
 }
 .column-count {
     margin-left: auto;
-    background: #fff;
-    border: 1px solid #c7cfdb;
+    background: var(--color-white);
+    border: 1px solid var(--color-border-light);
     border-radius: 999px;
     padding: 1px 8px;
     font-size: 12px;
@@ -340,19 +340,19 @@ onUnmounted(() => {
     gap: 8px;
 }
 .card {
-    background: #fff;
-    border: 1px solid #dde3ec;
+    background: var(--color-white);
+    border: 1px solid var(--color-border-light);
     border-radius: 4px;
     padding: 10px;
     cursor: pointer;
     transition: border-color 0.12s ease;
 }
 .card:hover {
-    border-color: #c7cfdb;
+    border-color: var(--color-border-light);
 }
 .card-selected {
-    border-color: #4d68ad;
-    box-shadow: 0 0 0 2px #e2eef0;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-table-head);
 }
 .card-name {
     font-weight: 700;
@@ -361,10 +361,10 @@ onUnmounted(() => {
 }
 .card-meta {
     font-size: 12px;
-    color: #5c6b83;
+    color: var(--color-text-muted);
 }
 .column-empty {
-    color: #8a97ac;
+    color: var(--color-text-muted);
     font-size: 12px;
     text-align: center;
     margin: 12px 0;
@@ -383,12 +383,12 @@ onUnmounted(() => {
 }
 .field label {
     font-size: 12px;
-    color: #5c6b83;
+    color: var(--color-text-muted);
 }
 .field select,
 .field input {
     height: 32px;
-    border: 1px solid #c7cfdb;
+    border: 1px solid var(--color-border-light);
     border-radius: 4px;
     padding: 0 8px;
     font-size: 13px;
@@ -397,7 +397,7 @@ onUnmounted(() => {
 .result-note {
     margin-left: auto;
     font-size: 12px;
-    color: #5c6b83;
+    color: var(--color-text-muted);
 }
 .column-picker {
     display: flex;
@@ -408,7 +408,7 @@ onUnmounted(() => {
 }
 .picker-label {
     font-size: 12px;
-    color: #5c6b83;
+    color: var(--color-text-muted);
 }
 .chip {
     display: inline-flex;
@@ -416,24 +416,24 @@ onUnmounted(() => {
     gap: 4px;
     height: 26px;
     padding: 0 6px 0 10px;
-    border: 1px solid #c7cfdb;
+    border: 1px solid var(--color-border-light);
     border-radius: 999px;
-    background: #fff;
+    background: var(--color-white);
     font-size: 12px;
 }
 .chip-remove {
     border: none;
     background: transparent;
     cursor: pointer;
-    color: #8a97ac;
+    color: var(--color-text-muted);
     font-size: 14px;
     line-height: 1;
     padding: 2px 4px;
     border-radius: 4px;
 }
 .chip-remove:hover {
-    color: #c05b57;
-    background: #f7e9e8;
+    color: var(--color-error);
+    background: var(--color-error-bg);
 }
 .add-wrapper {
     position: relative;
@@ -441,18 +441,18 @@ onUnmounted(() => {
 .chip-add {
     height: 26px;
     padding: 0 12px;
-    border: 1px dashed #3d5799;
+    border: 1px dashed var(--color-primary);
     border-radius: 999px;
-    background: #eef2f8;
-    color: #3d5799;
+    background: var(--color-surface);
+    color: var(--color-primary);
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
 }
 .chip-add:disabled {
-    border-color: #c7cfdb;
-    background: #f2f4f7;
-    color: #8a97ac;
+    border-color: var(--color-border-light);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
     cursor: not-allowed;
 }
 .add-menu {
@@ -460,8 +460,8 @@ onUnmounted(() => {
     top: 30px;
     left: 0;
     z-index: 10;
-    background: #fff;
-    border: 1px solid #c7cfdb;
+    background: var(--color-white);
+    border: 1px solid var(--color-border-light);
     border-radius: 6px;
     box-shadow: 0 2px 8px rgba(24, 34, 48, 0.12);
     padding: 4px;
@@ -479,7 +479,7 @@ onUnmounted(() => {
     cursor: pointer;
 }
 .add-menu-item:hover {
-    background: #f2f4f7;
+    background: var(--color-surface);
 }
 .overlay {
     position: fixed;
@@ -494,8 +494,8 @@ onUnmounted(() => {
     height: 100vh;
     width: 340px;
     max-width: 90vw;
-    background: #fff;
-    border-left: 1px solid #c7cfdb;
+    background: var(--color-white);
+    border-left: 1px solid var(--color-border-light);
     box-shadow: -4px 0 16px rgba(26, 34, 48, 0.12);
     z-index: 30;
     display: flex;
@@ -505,7 +505,7 @@ onUnmounted(() => {
     display: flex;
     align-items: flex-start;
     padding: 16px;
-    border-bottom: 1px solid #dfe4ec;
+    border-bottom: 1px solid var(--color-border-light);
 }
 .panel-title {
     display: flex;
@@ -518,19 +518,19 @@ onUnmounted(() => {
 }
 .panel-status {
     font-size: 12px;
-    color: #5c6b83;
+    color: var(--color-text-muted);
 }
 .panel-close {
     margin-left: auto;
     border: none;
     background: transparent;
     font-size: 20px;
-    color: #8a97ac;
+    color: var(--color-text-muted);
     cursor: pointer;
     padding: 0 4px;
 }
 .panel-close:hover {
-    color: #1a2230;
+    color: var(--color-text);
 }
 .panel-body {
     flex: 1;
@@ -547,14 +547,14 @@ onUnmounted(() => {
 }
 .panel-key {
     font-size: 11px;
-    color: #7a869a;
+    color: var(--color-text-muted);
 }
 .panel-value {
     font-size: 13px;
-    color: #1a2230;
+    color: var(--color-text);
 }
 .panel-empty {
-    color: #8a97ac;
+    color: var(--color-text-muted);
 }
 .panel-round {
     display: flex;
@@ -565,39 +565,40 @@ onUnmounted(() => {
 }
 .panel-round-label {
     font-size: 11px;
-    color: #7a869a;
+    color: var(--color-text-muted);
     min-width: 56px;
 }
 .panel-tag {
     font-size: 12px;
-    background: #eef1f5;
-    border: 1px solid #dfe4ec;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-light);
     border-radius: 4px;
     padding: 2px 8px;
 }
 .panel-foot {
+    /* 下の部分をパネルの一番下に置き、中身の幅で中央に寄せる(区切り線は全幅にしない) */
     margin: auto;
     padding: 14px 16px;
-    border-top: 1px solid #dfe4ec;
+    border-top: 1px solid var(--color-border-light);
 }
 .panel-button {
     display: block;
     text-align: center;
     text-decoration: none;
-    background: #3d5799;
-    color: #fff;
+    background: var(--color-primary);
+    color: var(--color-white);
     font-weight: 700;
     font-size: 13px;
     padding: 10px;
     border-radius: 4px;
 }
 .panel-button:hover {
-    background: #33487f;
+    background: var(--color-primary-dark);
 }
 .panel-hint {
     text-align: center;
     font-size: 11px;
-    color: #8a97ac;
+    color: var(--color-text-muted);
     margin: 8px 0 0;
 }
 </style>
