@@ -68,3 +68,39 @@ RUN npm ci
 COPY vite.config.js ./
 COPY resources ./resources
 RUN npm run build
+
+# ============================================================
+# production:本番用
+# Render は Dockerfile のステージを指定できず、最後のステージを作るので、
+# このステージは必ず一番下に置く
+# ============================================================
+FROM base AS production
+
+# nginx と envsubst(gettext-base に入っている)を入れる。
+# Debian の初期設定のサイトを消し、nginx のログを標準出力・標準エラーに流す(Render のログ画面で見るため)
+RUN apt-get update && apt-get install -y \
+    nginx \
+    gettext-base \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -f /etc/nginx/sites-enabled/default \
+    && ln -sf /dev/stdout /var/log/nginx/access.log \
+    && ln -sf /dev/stderr /var/log/nginx/error.log
+
+# PHP の本番用の設定
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+COPY docker/production/php.ini "$PHP_INI_DIR/conf.d/zz-production.ini"
+
+# nginx の設定のひな形と、起動スクリプト(--chmod=755 で実行できるようにする)
+COPY docker/production/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY --chmod=755 docker/production/start.sh /usr/local/bin/start.sh
+
+# アプリのコードと、ビルド用のステージで作ったものだけを受け取る
+COPY . .
+COPY --from=vendor /var/www/html/vendor ./vendor
+COPY --from=assets /app/public/build ./public/build
+
+# Laravel が書き込むフォルダを、php-fpm の実行ユーザー(www-data)の持ち物にする
+RUN chown -R www-data:www-data storage bootstrap/cache
+
+EXPOSE 10000
+CMD ["start.sh"]
