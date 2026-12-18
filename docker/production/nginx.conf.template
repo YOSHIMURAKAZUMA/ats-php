@@ -1,0 +1,28 @@
+# 本番用の nginx の設定のひな形
+# 起動スクリプト(start.sh)が ${PORT} を実際のポート番号に置き換えて、
+# /etc/nginx/conf.d/default.conf を作る
+server {
+    listen ${PORT};
+    server_name _;
+    root /var/www/html/public;
+    index index.php;
+
+    # 履歴書(上限5MB)のアップロードを受け付けるため、既定(1MB)より大きくする。
+    # 5MB の判定は Laravel の入力チェックで行う(PHP の post_max_size にそろえる)
+    client_max_body_size 12m;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        # 同じコンテナの php-fpm に渡す
+        fastcgi_pass 127.0.0.1:9000;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+}

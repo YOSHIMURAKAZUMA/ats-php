@@ -1,9 +1,36 @@
+# ===== Git・エディタ =====
 .git
+.github
 .gitignore
+.gitattributes
+.editorconfig
+**/.DS_Store
+
+# ===== 秘密の値(イメージに入れない) =====
+.env
+
+# ===== 依存とビルド結果(イメージの中で作り直す) =====
 vendor
 node_modules
-storage/logs
-storage/framework/cache
-storage/framework/sessions
-storage/framework/views
-.env
+# npm run build の結果
+public/build
+# npm run dev の実行中に作られるファイル
+public/hot
+
+# ===== 実行時に作られるファイル(PC で作られたものを持ち込まない) =====
+# フォルダ自体は残すため、中身だけを除外する
+bootstrap/cache/*.php
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+# ローカルでアップロードした履歴書
+storage/app/private
+# 上で中身を除外したフォルダの .gitignore は残す(フォルダを残すため)
+!storage/**/.gitignore
+
+# ===== 本番に不要なもの =====
+tests
+phpunit.xml
+.phpunit.result.cache
+docker-compose.yml
