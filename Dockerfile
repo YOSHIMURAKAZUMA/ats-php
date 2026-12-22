@@ -76,13 +76,29 @@ RUN npm run build
 # ============================================================
 FROM base AS production
 
-# nginx と envsubst(gettext-base に入っている)を入れる。
-# Debian の初期設定のサイトを消し、nginx のログを標準出力・標準エラーに流す(Render のログ画面で見るため)
-RUN apt-get update && apt-get install -y \
-    nginx \
-    gettext-base \
+# nginx の版。開発の docker-compose.yml(nginx:1.30.9-trixie)とそろえる。
+# 書き方は Debian のパッケージの版(nginx 本体の版-パッケージにした回数~Debian の版)
+ARG NGINX_VERSION=1.30.9-1~trixie
+
+# nginx.org の公式パッケージ置き場を登録し、版を指定して nginx を入れる。
+#   1. 置き場の署名の鍵を取得し、nginx.org が公表している指紋と一致するかを確かめる(一致しなければビルドを止める)
+#      gpg の作業用フォルダ(GNUPGHOME)は一時的に作って、確認後に消す(--dry-run では自動で作られないため)
+#   2. 鍵を指定して置き場を登録し、nginx を入れる(apt はこの鍵で、パッケージが本物かを確かめる)
+#   3. 鍵の確認にだけ使った gnupg を消す
+# あわせて envsubst(gettext-base)を入れ、nginx のログを標準出力・標準エラーに流す(Render のログ画面で見るため)
+RUN apt-get update && apt-get install -y gnupg gettext-base \
+    && export GNUPGHOME="$(mktemp -d)" \
+    && curl -fsSL https://nginx.org/keys/nginx_signing.key \
+        | gpg --dearmor -o /usr/share/keyrings/nginx-archive-keyring.gpg \
+    && gpg --dry-run --quiet --no-keyring --import --import-options import-show \
+        /usr/share/keyrings/nginx-archive-keyring.gpg \
+        | grep -q 573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 \
+    && rm -rf "$GNUPGHOME" \
+    && echo "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] https://nginx.org/packages/debian trixie nginx" \
+        > /etc/apt/sources.list.d/nginx.list \
+    && apt-get update && apt-get install -y nginx=${NGINX_VERSION} \
+    && apt-get purge -y --auto-remove gnupg \
     && rm -rf /var/lib/apt/lists/* \
-    && rm -f /etc/nginx/sites-enabled/default \
     && ln -sf /dev/stdout /var/log/nginx/access.log \
     && ln -sf /dev/stderr /var/log/nginx/error.log
 
