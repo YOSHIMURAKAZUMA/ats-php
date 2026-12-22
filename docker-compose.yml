@@ -17,7 +17,7 @@ services:
         mem_limit: 768m
 
     nginx:
-        image: nginx:stable-alpine
+        image: nginx:1.30.9-trixie
         container_name: ats-php-nginx
         restart: unless-stopped
         ports:
