@@ -2,7 +2,7 @@
 # base:開発と本番で共通の PHP の実行環境(PHP 本体と拡張機能)
 # PHP の版は、パッチ版と Debian の版(trixie = Debian 13)まで固定する
 # ============================================================
-FROM php:8.4.28-fpm-trixie AS base
+FROM php:8.4.29-fpm-trixie AS base
 
 RUN apt-get update && apt-get install -y \
     libzip-dev \
