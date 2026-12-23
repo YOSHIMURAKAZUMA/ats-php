@@ -13,6 +13,9 @@ RUN apt-get update && apt-get install -y \
     && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip intl \
     && rm -rf /var/lib/apt/lists/*
 
+# 開発・本番で共通の PHP の設定(アップロードの上限など)
+COPY docker/php/uploads.ini "$PHP_INI_DIR/conf.d/uploads.ini"
+
 WORKDIR /var/www/html
 
 # ============================================================
