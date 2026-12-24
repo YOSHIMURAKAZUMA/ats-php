@@ -46,6 +46,7 @@ class StoreEntryRequest extends FormRequest
             'resume.mimes' => '履歴書はPDF形式でアップロードしてください',
             'resume.extensions' => '履歴書はPDF形式でアップロードしてください',
             'resume.max' => '履歴書は5MB以内でアップロードしてください',
+            'resume.uploaded' => '履歴書のアップロードに失敗しました。5MB以内のPDFを選んでください',
         ];
     }
 
