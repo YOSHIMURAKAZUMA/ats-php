@@ -158,6 +158,31 @@ class EntryTest extends TestCase
         ];
     }
 
+    /**
+     * PHP のアップロード上限(10MB)を超えた履歴書は、PHP が受け取らずに「アップロード失敗」になる。
+     * そのときも日本語のメッセージを表示する
+     */
+    public function test_resume_over_php_upload_limit_shows_message(): void
+    {
+        // PHP が上限を超えたファイルを受け取らなかったときと同じ状態のファイルを作る
+        // - error: UPLOAD_ERR_INI_SIZE … upload_max_filesize を超えたので受け取らなかった、という意味のエラー番号
+        // - test: true … テスト用のファイルとして扱う(本当にアップロードされたファイルかの確認をしない)
+        // PHP は中身を捨てるので、ファイルは空の一時ファイルでよい
+        $resume = new UploadedFile(
+            path: tempnam(sys_get_temp_dir(), 'resume'),
+            originalName: 'resume.pdf',
+            mimeType: 'application/pdf',
+            error: UPLOAD_ERR_INI_SIZE,
+            test: true,
+        );
+
+        $this->submit(['resume' => $resume])
+            ->assertSessionHasErrors(['resume' => '履歴書のアップロードに失敗しました。5MB以内のPDFを選んでください']);
+
+        $this->assertDatabaseCount('candidacies', 0);
+        $this->assertEmpty(Storage::disk('local')->allFiles());
+    }
+
     #[DataProvider('fieldProvider')]
     public function test_entry_fields_are_validated(array $overrides, ?array $expectedErrors): void
     {
