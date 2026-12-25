@@ -18,6 +18,11 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => EnsureUserHasRole::class,
         ]);
 
+        // Render のロードバランサーが HTTPS を受けて、コンテナへは HTTP で渡すため、
+        // 元が HTTPS だったことを伝えるヘッダー(X-Forwarded-Proto など)を信頼する。
+        // ロードバランサーの IP アドレスは固定ではないので、'*'(直前の送信元)を指定する
+        $middleware->trustProxies(at: '*');
+
         // guestミドルウェア:ログイン済みユーザーがゲスト用画面(/login等)に来た時の転送先
         $middleware->redirectUsersTo(function ($request) {
             return app(AuthRedirectService::class)->initialPathFor($request->user());
