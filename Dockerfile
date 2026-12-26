@@ -109,6 +109,12 @@ RUN apt-get update && apt-get install -y gnupg gettext-base \
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 COPY docker/production/php.ini "$PHP_INI_DIR/conf.d/zz-production.ini"
 
+# PHP-FPM の本番用の設定(ファイル名の順に読み込まれるので、zz- を付けて最後に上書きする)
+COPY docker/production/php-fpm.conf /usr/local/etc/php-fpm.d/zz-production.conf
+
+# nginx の worker を1つにする(既定の auto は CPU の数だけ起動し、メモリを余分に使うため)
+RUN sed -i 's/^worker_processes .*/worker_processes 1;/' /etc/nginx/nginx.conf
+
 # nginx の設定のひな形と、起動スクリプト(--chmod=755 で実行できるようにする)
 COPY docker/production/nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --chmod=755 docker/production/start.sh /usr/local/bin/start.sh
