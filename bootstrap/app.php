@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureUserHasRole;
 use App\Services\AuthRedirectService;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -32,4 +33,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*'),
         );
+
+        // セッションが切れた画面でログアウトを押したときは、ログイン画面へ移動するだけにする。
+        // 既定の動作では、押した画面を「ログイン後の戻り先」として覚えるため、
+        // 次に別の役割でログインすると、権限のない画面へ移動して 403 になる
+        $exceptions->render(function (AuthenticationException $e, Request $request) {
+            return $request->routeIs('logout') ? redirect()->route('login') : null;
+        });
     })->create();
