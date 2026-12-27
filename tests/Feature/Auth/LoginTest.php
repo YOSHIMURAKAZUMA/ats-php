@@ -88,6 +88,18 @@ class LoginTest extends TestCase
         $response->assertRedirect(route('candidacies.index'));
     }
 
+    /**
+     * セッションが切れた画面でログアウトを押した場合は、その画面を「ログイン後の戻り先」として覚えない。
+     * 覚えると、次に別の役割でログインしたときに、権限のない画面へ移動して 403 になる
+     */
+    public function test_logout_without_session_does_not_remember_previous_page(): void
+    {
+        $response = $this->from(route('users.index'))->post(route('logout'));
+
+        $response->assertRedirect(route('login'));
+        $response->assertSessionMissing('url.intended');
+    }
+
     public function test_user_cannot_login_with_wrong_password(): void
     {
         $user = User::factory()->recruiter()->create();
