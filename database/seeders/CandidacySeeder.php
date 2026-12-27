@@ -51,15 +51,15 @@ class CandidacySeeder extends Seeder
 
         // 候補者と選考のデータ定義
         $entries = [
-            ['name' => '山田 太郎', 'email' => 'yamada@example.com', 'phone' => '090-1111-0001', 'job' => $backend, 'status' => CandidacyStatus::Screening, 'interviewers' => []],
-            ['name' => '佐藤 次郎', 'email' => 'sato@example.com', 'phone' => '090-1111-0002', 'job' => $backend, 'status' => CandidacyStatus::Screening, 'interviewers' => []],
-            ['name' => '鈴木 一郎', 'email' => 'suzuki@example.com', 'phone' => '090-1111-0003', 'job' => $backend, 'status' => CandidacyStatus::FirstInterview, 'interviewers' => [1 => [$interviewer, $both]]],
+            ['name' => '山田 太郎', 'email' => 'yamada@example.com', 'phone' => '090-0000-0001', 'job' => $backend, 'status' => CandidacyStatus::Screening, 'interviewers' => []],
+            ['name' => '佐藤 次郎', 'email' => 'sato@example.com', 'phone' => '090-0000-0002', 'job' => $backend, 'status' => CandidacyStatus::Screening, 'interviewers' => []],
+            ['name' => '鈴木 一郎', 'email' => 'suzuki@example.com', 'phone' => '090-0000-0003', 'job' => $backend, 'status' => CandidacyStatus::FirstInterview, 'interviewers' => [1 => [$interviewer, $both]]],
             ['name' => '高橋 三郎', 'email' => 'takahashi@example.com', 'phone' => null, 'job' => $backend, 'status' => CandidacyStatus::FirstInterview, 'interviewers' => [1 => [$interviewer]]],
-            ['name' => '田中 花子', 'email' => 'tanaka@example.com', 'phone' => '090-1111-0005', 'job' => $frontend, 'status' => CandidacyStatus::SecondInterview, 'interviewers' => [2 => [$both]]],
-            ['name' => '伊藤 五郎', 'email' => 'ito@example.com', 'phone' => '090-1111-0006', 'job' => $frontend, 'status' => CandidacyStatus::Offer, 'interviewers' => [1 => [$interviewer], 2 => [$both]]],
+            ['name' => '田中 花子', 'email' => 'tanaka@example.com', 'phone' => '090-0000-0005', 'job' => $frontend, 'status' => CandidacyStatus::SecondInterview, 'interviewers' => [2 => [$both]]],
+            ['name' => '伊藤 五郎', 'email' => 'ito@example.com', 'phone' => '090-0000-0006', 'job' => $frontend, 'status' => CandidacyStatus::Offer, 'interviewers' => [1 => [$interviewer], 2 => [$both]]],
             ['name' => '渡辺 明', 'email' => 'watanabe@example.com', 'phone' => null, 'job' => $backend, 'status' => CandidacyStatus::OfferAccepted, 'interviewers' => []],
-            ['name' => '小林 真里', 'email' => 'kobayashi@example.com', 'phone' => '090-1111-0008', 'job' => $frontend, 'status' => CandidacyStatus::OfferDeclined, 'interviewers' => []],
-            ['name' => '加藤 亮', 'email' => 'kato@example.com', 'phone' => '090-1111-0009', 'job' => $backend, 'status' => CandidacyStatus::Rejected, 'interviewers' => [1 => [$interviewer]]],
+            ['name' => '小林 真里', 'email' => 'kobayashi@example.com', 'phone' => '090-0000-0008', 'job' => $frontend, 'status' => CandidacyStatus::OfferDeclined, 'interviewers' => []],
+            ['name' => '加藤 亮', 'email' => 'kato@example.com', 'phone' => '090-0000-0009', 'job' => $backend, 'status' => CandidacyStatus::Rejected, 'interviewers' => [1 => [$interviewer]]],
         ];
 
         $candidacies = []; // 候補者メールアドレス => 選考(面接評価の作成で使う)
