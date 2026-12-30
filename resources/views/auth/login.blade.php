@@ -14,6 +14,7 @@
   </header>
 
   <main class="page page--narrow">
+    @include('partials.demo-notice')
     <h1>採用管理システム ログイン</h1>
 
     @if ($errors->any())
@@ -41,5 +42,6 @@
         <button type="submit" class="btn btn--primary btn--block">ログイン</button>
       </div>
     </form>
+  </main>
 </body>
 </html>
