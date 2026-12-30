@@ -19,6 +19,7 @@
   </header>
 
   <main class="page">
+    @include('partials.demo-notice')
     @yield('content')
   </main>
 </body>

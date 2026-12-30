@@ -37,6 +37,7 @@
   </header>
 
   <main class="page">
+    @include('partials.demo-notice')
     {{-- フラッシュメッセージ(登録・更新の成功通知) --}}
     @if (session('status'))
       <p role="status" class="alert alert--success">{{ session('status') }}</p>
